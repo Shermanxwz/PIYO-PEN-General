@@ -1,0 +1,22 @@
+# Local resource files and generated results
+*.bnl
+*.bxl
+*.exe
+*.pdb
+*.zip
+*.tmp
+*.log
+__pycache__/
+dist/
+validation-inputs/
+待转换/
+已转换/
+记录/
+
+# One-off deployment diagnostics retained locally
+ACCEPTANCE.md
+tests/acceptance.json
+tests/ui-preview.png
+tests/Inspect-UI.ps1
+tests/Test-ImportUI.ps1
+tests/Verify-Windows.ps1

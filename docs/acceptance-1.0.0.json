@@ -1,0 +1,101 @@
+{
+  "date": "2026-11-15",
+  "platform": "Windows",
+  "acceptance": {
+    "version": "1.0.0",
+    "passed": 18,
+    "failed": 0,
+    "tests": [
+      {
+        "name": "768 independent Python encoding vectors",
+        "passed": true
+      },
+      {
+        "name": "conversion 20210926Ver03 key 123",
+        "passed": true
+      },
+      {
+        "name": "conversion 20210926Ver03 key 214",
+        "passed": true
+      },
+      {
+        "name": "conversion 20220913Ver04 key 123",
+        "passed": true
+      },
+      {
+        "name": "conversion 20220913Ver04 key 214",
+        "passed": true
+      },
+      {
+        "name": "conversion 20251224Ver09 key 123",
+        "passed": true
+      },
+      {
+        "name": "conversion 20251224Ver09 key 214",
+        "passed": true
+      },
+      {
+        "name": "verified BXL passthrough and import",
+        "passed": true
+      },
+      {
+        "name": "invalid and unsupported inputs cannot create output",
+        "passed": true
+      },
+      {
+        "name": "raw BNL cannot be imported",
+        "passed": true
+      },
+      {
+        "name": "same input/output rejected",
+        "passed": true
+      },
+      {
+        "name": "locked source waits without partial result",
+        "passed": true
+      },
+      {
+        "name": "watcher stability, deduplication and restart",
+        "passed": true
+      },
+      {
+        "name": "unknown version is visible and retried after input change",
+        "passed": true
+      },
+      {
+        "name": "stale private temp cleanup, originals preserved",
+        "passed": true
+      },
+      {
+        "name": "no transaction leftovers",
+        "passed": true
+      },
+      {
+        "name": "real A381 equals official BXL byte for byte",
+        "passed": true
+      },
+      {
+        "name": "real S100 equals physically verified resource",
+        "passed": true
+      }
+    ]
+  },
+  "source_files": [
+    {
+      "name": "src/PiyoConverter.cs",
+      "sha256": "4678c8e7e05f7534f8a994ddc66bc4570213a4647ded8eebc3cd0269d5fd03af"
+    },
+    {
+      "name": "src/SelfTests.cs",
+      "sha256": "023b789928e4de95dc84c5e9f5b2462abf272c9bad6b719b6ad4849337ee4071"
+    },
+    {
+      "name": "Install.ps1",
+      "sha256": "3eb628f9bc8d97d0717b7246af786613ab19e77dd2af41720e8e648bed9cfd42"
+    },
+    {
+      "name": "vectors.json",
+      "sha256": "c00dab2b1b3ea43d06a07b49d92301e2f422ec304b573747611b0152e1e2b7d9"
+    }
+  ]
+}

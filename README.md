@@ -1,11 +1,15 @@
 **简体中文** | [English](README.en.md)
 
-# PIYO-PEN-General
+# PIYO-PEN-General · 小猴点读笔资源转换
 
-**小猴点读笔（PIYO PEN）资源转换与安全导入工具**。在 Windows 下自动监控并将支持的 `.bnl` 点读资源无损流式转换为 `.bxl`，逐字节回读校验 SHA-256 后，提供一键安全导入点读笔的托盘桌面工具。
+将兼容的 `.bnl` 点读资源转换成小猴点读笔可用的 `.bxl` 文件。已有的 `.bxl` 通过校验后直接复制。**电脑可以自动转换，写入点读笔需要你手动确认。**
 
-- **当前版本**：`1.0.0`
-- **零外部运行时依赖**：Windows 桌面程序基于系统内置 **.NET Framework + WinForms**（安装时由系统 `csc.exe` 本地编译，无需安装 Python）；仓库另附独立 Python 单文件实现（`tools/convert_one.py`）用于跨平台复核与命令行转换。
+| 你想做什么 | 从这里开始 |
+| --- | --- |
+| 在 Windows 批量转换并导入点读笔 | [下载源码 ZIP](https://github.com/Shermanxwz/PIYO-PEN-General/archive/refs/heads/main.zip)，完整解压后双击 `Install.cmd`。托盘程序使用系统的 .NET Framework 在本机编译，无需安装 Python。 |
+| 只转换一本书或比对参考文件 | 用 [Python 3 转换器](tools/convert_one.py) 处理单个文件。可选 `--reference` 比对已知结果，`--report` 输出 JSON 报告。 |
+
+**当前源码版本 1.0.0** 支持 Ver03、Ver04 和 Ver09 三种文件头。转换时只改写偏移 184 至 187 的四个字节，保留原件，并回读输出文件校验 SHA-256。可查阅 [Windows 验收记录](docs/acceptance-1.0.0.md)。
 
 ---
 

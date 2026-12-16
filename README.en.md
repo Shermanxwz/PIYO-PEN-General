@@ -1,11 +1,15 @@
 [简体中文](README.md) | **English**
 
-# PIYO-PEN-General
+# PIYO-PEN-General · Book converter for PIYO PEN
 
-A **Windows desktop resource converter and verified USB importer for PIYO PEN reading pens**. It watches a local drop folder, losslessly converts supported `.bnl` reading-pen packages into `.bxl` via streaming I/O with full SHA-256 read-back verification, and provides a safe manual 1-click import workflow from the system tray.
+Convert compatible `.bnl` books to `.bxl` for a PIYO PEN reading pen. The Windows app checks existing `.bxl` files and copies them as they are. **Conversion can run automatically on your PC. Writing to the pen always requires a manual import.**
 
-- **Current Version**: `1.0.0`
-- **Zero External Runtime Dependencies**: Built on Windows' built-in **.NET Framework + WinForms** (compiled locally via `csc.exe` during installation — no Python installation required). A standalone Python 3 reference converter (`tools/convert_one.py`) is also included for cross-platform verification and CLI use.
+| What you want to do | Where to start |
+| --- | --- |
+| Convert a batch and import it from Windows | [Download the source ZIP](https://github.com/Shermanxwz/PIYO-PEN-General/archive/refs/heads/main.zip), extract it and run `Install.cmd`. The installer builds the tray app with the system .NET Framework. Python is optional. |
+| Convert one book or check a known output | Use the [standalone Python 3 converter](tools/convert_one.py). Add `--reference` to compare the result with a reference file or `--report` to write a JSON report. |
+
+**Source version 1.0.0** supports Ver03, Ver04 and Ver09 headers. Conversion touches only the four bytes at offsets 184 through 187, preserves the original and checks the output with a SHA-256 readback. See the [Windows acceptance record](docs/acceptance-1.0.0.md).
 
 ---
 

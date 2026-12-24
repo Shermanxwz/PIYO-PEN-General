@@ -1,0 +1,67 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Verify Python converter and 768 vectors
+        run: |
+          python -m py_compile tools/convert_one.py
+          python - <<'PY'
+          import json, pathlib, struct, subprocess, sys, tempfile
+          sys.path.insert(0, "tools")
+          import convert_one
+
+          vectors = json.loads(pathlib.Path("vectors.json").read_text(encoding="utf-8"))
+          assert len(vectors) == 768, len(vectors)
+          for v in vectors:
+              assert convert_one.encode_word(v["Word"], v["Key"]) == v["Expected"], v
+
+          with tempfile.TemporaryDirectory() as td:
+              src = pathlib.Path(td) / "sample.bnl"
+              dst = pathlib.Path(td) / "sample.bxl"
+              data = bytearray((i * 37 + 17) % 256 for i in range(1536))
+              struct.pack_into("<I", data, 0, convert_one.encode_word(0x1F1F1FDF, 123))
+              struct.pack_into("<I", data, 184, convert_one.encode_word(0xFFFEFF3F, 123))
+              data[448:480] = convert_one.SIGNATURE
+              data[480:493] = b"20220913Ver04"
+              data[493:496] = b"\xff\xff\xff"
+              src.write_bytes(data)
+              subprocess.run([sys.executable, "tools/convert_one.py", str(src), str(dst)], check=True)
+              assert convert_one.inspect(dst.read_bytes())["kind"] == "bxl"
+          print("768 vectors + end-to-end BNL->BXL conversion verified.")
+          PY
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Compile and run PiyoConverter self-tests
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $outDir = Join-Path $env:RUNNER_TEMP 'piyo-test'
+          New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+          Copy-Item -LiteralPath 'vectors.json' -Destination (Join-Path $outDir 'vectors.json')
+          $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+          & $compiler /nologo /target:winexe /optimize+ /codepage:65001 ('/out:' + (Join-Path $outDir 'PiyoConverter.exe')) /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.Web.Extensions.dll 'src\PiyoConverter.cs' 'src\SelfTests.cs'
+          if ($LASTEXITCODE -ne 0) { throw 'csc compilation failed' }
+          $report = Join-Path $outDir 'self-test.json'
+          $proc = Start-Process (Join-Path $outDir 'PiyoConverter.exe') -ArgumentList ('--self-test --report "' + $report + '"') -Wait -PassThru
+          if (Test-Path -LiteralPath $report) { Get-Content -LiteralPath $report -Raw }
+          if ($proc.ExitCode -ne 0) { throw ('PiyoConverter self-tests failed with exit code ' + $proc.ExitCode) }
